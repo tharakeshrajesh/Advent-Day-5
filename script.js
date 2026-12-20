@@ -11,10 +11,43 @@ const candies = document.querySelectorAll(".object");
 const stage = document.querySelector(".stage");
 const music = document.getElementById("bgMusic");
 
+
 let maxspeed = 5;
 let friction = 0.5;
 let airresistance = 0.001;
 let sensitivty = 0.1;
+
+const settings = [
+    {
+        id: "maxspeed",
+        update: value => maxspeed = value
+    },
+    {
+        id: "friction",
+        update: value => friction = value
+    },
+    {
+        id: "airresistance",
+        update: value => airresistance = value
+    },
+    {
+        id: "sensitivity",
+        update: value => sensitivty = value
+    }
+];
+
+settings.forEach(setting => {
+    const slider = document.getElementById(setting.id);
+    const display = document.getElementById(setting.id + "-value");
+
+    slider.addEventListener("input", () => {
+        const value = Number(slider.value);
+
+        setting.update(value);
+        display.textContent = value;
+    });
+});
+
 
 function move() {
     if (!isDragging) {

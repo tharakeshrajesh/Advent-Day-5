@@ -14,7 +14,34 @@
             <h2>use arrow keys or wasd. probably will get annoying so you can also drag.</h2>
         </div>
 
+        
+        <div class="settings">
+            <h3>settings</h3>
+
+            <div class="setting">
+                <label for="maxspeed">max speed: <span id="maxspeed-value">5</span></label>
+                <input type="range" id="maxspeed" min="1" max="15" step="0.1" value="5">
+            </div>
+
+            <div class="setting">
+                <label for="friction">friction: <span id="friction-value">0.5</span></label>
+                <input type="range" id="friction" min="0" max="1" step="0.01" value="0.5">
+            </div>
+
+            <div class="setting">
+                <label for="airresistance">air resistance: <span id="airresistance-value">0.001</span></label>
+                <input type="range" id="airresistance" min="0" max="0.1" step="0.001" value="0.001">
+            </div>
+
+            <div class="setting">
+                <label for="sensitivity">sensitivity: <span id="sensitivity-value">0.1</span></label>
+                <input type="range" id="sensitivity" min="0.01" max="1" step="0.01" value="0.1">
+            </div>
+        </div>
+
+
         <audio id="bgMusic" loop><source src="dwas.mp3" type="audio/mpeg"></audio>
+
         <div class="stage">
             <div class="drawer" id="website-drawer"><p>a note for you<br><br>you are a very good friend. merry chrismtas.<br>i am very fortunate to have you.<br>i will never forget you.<br>💙👹🐲</p></div>
             <div class="drawer" id="drawing-drawer"><p>a drawing<br><br>ok nvm i dont have a drawing of you. i cant draw.</p></div>
