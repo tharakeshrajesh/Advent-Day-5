@@ -7,6 +7,13 @@ body {
     align-items: center;
     overflow: hidden;
 }
+.heading {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+}
 .desk {
     position: relative;
     border-radius: 5%;
@@ -23,11 +30,17 @@ body {
 }
 .drawer {
     position: absolute;
+    border-radius: 10px;
     box-sizing: border-box;
     width: 300px;
     height: 150px;
     border: 3px solid green;
     background: #eeee;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #BE63EF;
     z-index: 0;
 }
 .magnifying-glass {
@@ -50,6 +63,14 @@ body {
     background-size: 25px;
     background-repeat: no-repeat;
     background-position: center;
+    transition: background-size 0.3s;
+}
+.object.big {
+    background-size: 80px;
+}
+
+h1, h2 {
+    color: #fff;
 }
 
 #website {
@@ -73,18 +94,68 @@ body {
     left: 520px;
 }
 #photos {
-    top: 330px;
-    left: 600px;
+    top: 310px;
+    left: 580px;
 }
 #clips {
     top: 40px;
     left: 180px;
 }
 
-/* <div class="object" id="website"></div>
-<div class="object" id="drawing"></div>
-<div class="object" id="map"></div>
-<div class="object" id="roblox"></div>
-<div class="object" id="song"></div>
-<div class="object" id="photos"></div>
-<div class="object" id="clips"></div> */
+.drawer {
+    top: 8px;
+    left: 50%;
+    width: 460px;
+    height: 180px;
+    margin-left: -230px;
+}
+
+.stage.open-website #website-drawer {
+    transform: translateY(-100%);
+}
+.stage.open-drawing #drawing-drawer {
+    transform: translateY(-100%);
+}
+.stage.open-map #map-drawer {
+    transform: translateY(-100%);
+}
+.stage.open-roblox #roblox-drawer {
+    transform: translateY(-100%);
+}
+.stage.open-song #song-drawer {
+    transform: translateY(-100%);
+}
+.stage.open-photos #photos-drawer {
+    transform: translateY(-100%);
+    width: 800px;
+}
+.stage.open-clips #clips-drawer {
+    transform: translateY(-100%);
+}
+
+.stage,
+.drawer {
+    transition: transform 0.6s;
+}
+
+#photos-drawer {
+    transition: width 0.6s;
+}
+
+h1, h2 {
+    color: #fff;
+    text-align: center;
+    width: 100%;
+}
+
+.drawer img {
+    display: block;
+    box-sizing: border-box;
+    max-width: 100%;
+    max-height: 160px;
+    margin: 0 auto;
+    padding: 8px 8px 26px;
+    background: #fff8ee;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+    transform: rotate(-3deg);
+}
